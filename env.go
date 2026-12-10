@@ -52,3 +52,10 @@ func IsStaging() bool {
 func IsProduction() bool {
 	return Is(Production)
 }
+
+// lookupEnv works like os.LookupEnv, but it reports an empty value as not set.
+func lookupEnv(key string) (string, bool) {
+	s, ok := os.LookupEnv(key)
+
+	return s, ok && s != ""
+}

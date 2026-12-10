@@ -15,7 +15,8 @@ type Type interface {
 		uint | []uint | uint8 | []uint8 | uint16 | []uint16 | uint32 | []uint32 | uint64 | []uint64
 }
 
-// Get extracts value from env based on its type. If not set, returns default value.
+// Get extracts value from env based on its type. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func Get[T Type](key string, def T) T {
 	v, err := Lookup[T](key)
 	if err == nil {
@@ -30,7 +31,7 @@ func Get[T Type](key string, def T) T {
 	panic(err)
 }
 
-// MustGet extracts value from env based on its type. If not set, it panics.
+// MustGet extracts value from env based on its type. If not set, empty, or invalid, it panics.
 func MustGet[T Type](key string) T {
 	v, err := Lookup[T](key)
 	if err != nil {
@@ -41,7 +42,7 @@ func MustGet[T Type](key string) T {
 }
 
 // Lookup extracts value from env based on its type.
-// If not set, returns zero value and NotSetError.
+// If not set or empty, returns zero value and NotSetError.
 // If the value cannot be parsed, returns zero value and InvalidValueError.
 func Lookup[T Type](key string) (res T, err error) {
 	var v T

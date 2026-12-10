@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupIntSlice extracts slice of int values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupIntSlice(key string) ([]int, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []int{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupIntSlice(key string) ([]int, error) {
 	return res, nil
 }
 
-// GetIntSlice extracts slice of int values with the format "1,2,3" from env. If not set, returns default value.
+// GetIntSlice extracts slice of int values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetIntSlice(key string, def []int) []int {
 	v, err := LookupIntSlice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetIntSlice(key string, def []int) []int {
 	panic(err)
 }
 
-// MustGetIntSlice extracts slice of int values with the format "1,2,3" from env. If not set, it panics.
+// MustGetIntSlice extracts slice of int values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetIntSlice(key string) []int {
 	v, err := LookupIntSlice(key)
 	if err != nil {

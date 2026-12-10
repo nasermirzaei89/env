@@ -1,7 +1,6 @@
 package env_test
 
 import (
-	"runtime/debug"
 	"slices"
 	"testing"
 )
@@ -43,7 +42,7 @@ func assertEqualSlices[T comparable](t *testing.T, expected, actual []T) {
 func assertPanics(t *testing.T, f func()) {
 	t.Helper()
 
-	if funcDidPanic, _, _ := didPanic(f); funcDidPanic {
+	if funcDidPanic, _ := didPanic(f); funcDidPanic {
 		return
 	}
 
@@ -60,20 +59,13 @@ func assertNoError(t *testing.T, err error) {
 	t.Errorf("unexpected error: %v", err)
 }
 
-func didPanic(f func()) (funcDidPanic bool, message any, stack string) {
-	funcDidPanic = true
-
+func didPanic(f func()) (funcDidPanic bool, message any) {
 	defer func() {
 		message = recover()
-
-		if funcDidPanic {
-			stack = string(debug.Stack())
-		}
+		funcDidPanic = message != nil
 	}()
 
 	f()
-
-	funcDidPanic = false
 
 	return
 }

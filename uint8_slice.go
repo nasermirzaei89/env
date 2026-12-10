@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupUint8Slice extracts slice of uint8 values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupUint8Slice(key string) ([]uint8, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []uint8{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupUint8Slice(key string) ([]uint8, error) {
 	return res, nil
 }
 
-// GetUint8Slice extracts slice of uint8 values with the format "1,2,3" from env. If not set, returns default value.
+// GetUint8Slice extracts slice of uint8 values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetUint8Slice(key string, def []uint8) []uint8 {
 	v, err := LookupUint8Slice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetUint8Slice(key string, def []uint8) []uint8 {
 	panic(err)
 }
 
-// MustGetUint8Slice extracts slice of uint8 values with the format "1,2,3" from env. If not set, it panics.
+// MustGetUint8Slice extracts slice of uint8 values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetUint8Slice(key string) []uint8 {
 	v, err := LookupUint8Slice(key)
 	if err != nil {

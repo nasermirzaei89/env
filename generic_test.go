@@ -40,14 +40,6 @@ func TestGet(t *testing.T) {
 			assertTrue(t, res)
 		})
 
-		t.Run("GetEmptyAsBoolWithDefault", func(t *testing.T) {
-			t.Setenv("V1", "")
-
-			assertPanics(t, func() {
-				env.Get("V1", false)
-			})
-		})
-
 		t.Run("GetOneAsBoolWithDefault", func(t *testing.T) {
 			t.Setenv("V1", "1")
 
@@ -107,15 +99,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyFloat32SliceWithDefault", func(t *testing.T) {
-			expected := make([]float32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// float64
@@ -168,15 +151,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyFloat64SliceWithDefault", func(t *testing.T) {
-			expected := make([]float64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int
@@ -228,15 +202,6 @@ func TestGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.Get("V1", def)
 			})
-		})
-
-		t.Run("GetEmptyIntSliceWithDefault", func(t *testing.T) {
-			expected := make([]int, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -303,16 +268,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyInt8SliceWithDefault", func(t *testing.T) {
-			def := []int8{21, 22}
-			expected := make([]int8, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int16
@@ -364,15 +319,6 @@ func TestGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.Get("V1", def)
 			})
-		})
-
-		t.Run("GetEmptyInt16SliceWithDefault", func(t *testing.T) {
-			expected := make([]int16, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -427,15 +373,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyInt32SliceWithDefault", func(t *testing.T) {
-			expected := make([]int32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int64
@@ -488,15 +425,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyInt64SliceWithDefault", func(t *testing.T) {
-			expected := make([]int64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// string
@@ -527,14 +455,6 @@ func TestGet(t *testing.T) {
 
 		t.Run("GetValidStringSliceWithDefault", func(t *testing.T) {
 			expected := []string{"foo", "bar", "baz"}
-			t.Setenv("V1", strings.Join(expected, ","))
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
-
-		t.Run("GetEmptyStringSliceWithDefault", func(t *testing.T) {
-			expected := make([]string, 0)
 			t.Setenv("V1", strings.Join(expected, ","))
 
 			res := env.Get("V1", def)
@@ -592,15 +512,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyUIntSliceWithDefault", func(t *testing.T) {
-			expected := make([]uint, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint8
@@ -652,15 +563,6 @@ func TestGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.Get("V1", def)
 			})
-		})
-
-		t.Run("GetInvalidUInt8SliceWithDefault2", func(t *testing.T) {
-			expected := make([]uint8, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -714,15 +616,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyUInt16SliceWithDefault", func(t *testing.T) {
-			expected := make([]uint16, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint32
@@ -775,15 +668,6 @@ func TestGet(t *testing.T) {
 				env.Get("V1", def)
 			})
 		})
-
-		t.Run("GetEmptyUInt32SliceWithDefault", func(t *testing.T) {
-			expected := make([]uint32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint64
@@ -835,15 +719,6 @@ func TestGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.Get("V1", def)
 			})
-		})
-
-		t.Run("GetEmptyUInt64SliceWithDefault", func(t *testing.T) {
-			expected := make([]uint64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.Get("V1", def)
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -993,15 +868,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]float32]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyFloat32Slice", func(t *testing.T) {
-			expected := make([]float32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]float32]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// float64
@@ -1052,15 +918,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]float64]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyFloat64Slice", func(t *testing.T) {
-			expected := make([]float64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]float64]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int
@@ -1110,15 +967,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]int]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyIntSlice", func(t *testing.T) {
-			expected := make([]int, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]int]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int8
@@ -1167,15 +1015,6 @@ func TestMustGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.MustGet[[]int8]("V1")
 			})
-		})
-
-		t.Run("MustGetEmptyInt8Slice", func(t *testing.T) {
-			expected := make([]int8, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]int8]("V1")
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -1227,15 +1066,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]int16]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyInt16Slice", func(t *testing.T) {
-			expected := make([]int16, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]int16]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int32
@@ -1286,15 +1116,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]int32]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyInt32Slice", func(t *testing.T) {
-			expected := make([]int32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]int32]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// int64
@@ -1344,15 +1165,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]int64]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyInt64Slice", func(t *testing.T) {
-			expected := make([]int64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]int64]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// string
@@ -1381,14 +1193,6 @@ func TestMustGet(t *testing.T) {
 
 		t.Run("MustGetValidStringSlice", func(t *testing.T) {
 			expected := []string{"foo", "bar", "baz"}
-			t.Setenv("V1", strings.Join(expected, ","))
-
-			res := env.MustGet[[]string]("V1")
-			assertEqualSlices(t, expected, res)
-		})
-
-		t.Run("MustGetEmptyStringSlice", func(t *testing.T) {
-			expected := make([]string, 0)
 			t.Setenv("V1", strings.Join(expected, ","))
 
 			res := env.MustGet[[]string]("V1")
@@ -1443,15 +1247,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]uint]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyUIntSlice", func(t *testing.T) {
-			expected := make([]uint, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]uint]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint8
@@ -1500,15 +1295,6 @@ func TestMustGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.MustGet[[]uint8]("V1")
 			})
-		})
-
-		t.Run("MustGetEmptyUInt8Slice", func(t *testing.T) {
-			expected := make([]uint8, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]uint8]("V1")
-			assertEqualSlices(t, expected, res)
 		})
 	}
 
@@ -1559,15 +1345,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]uint16]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyUInt16Slice", func(t *testing.T) {
-			expected := make([]uint16, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]uint16]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint32
@@ -1617,15 +1394,6 @@ func TestMustGet(t *testing.T) {
 				env.MustGet[[]uint32]("V1")
 			})
 		})
-
-		t.Run("MustGetEmptyUInt32Slice", func(t *testing.T) {
-			expected := make([]uint32, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]uint32]("V1")
-			assertEqualSlices(t, expected, res)
-		})
 	}
 
 	// uint64
@@ -1674,15 +1442,6 @@ func TestMustGet(t *testing.T) {
 			assertPanics(t, func() {
 				env.MustGet[[]uint64]("V1")
 			})
-		})
-
-		t.Run("MustGetEmptyUInt64Slice", func(t *testing.T) {
-			expected := make([]uint64, 0)
-
-			t.Setenv("V1", "")
-
-			res := env.MustGet[[]uint64]("V1")
-			assertEqualSlices(t, expected, res)
 		})
 	}
 

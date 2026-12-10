@@ -31,15 +31,6 @@ func TestGetFloat64Slice(t *testing.T) {
 			env.GetFloat64Slice("V1", def)
 		})
 	})
-
-	t.Run("GetEmptyFloat64SliceWithDefault", func(t *testing.T) {
-		expected := make([]float64, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetFloat64Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetFloat64Slice(t *testing.T) {
@@ -64,15 +55,6 @@ func TestMustGetFloat64Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetFloat64Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyFloat64Slice", func(t *testing.T) {
-		expected := make([]float64, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetFloat64Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

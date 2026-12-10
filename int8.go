@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupInt8 extracts int8 value from env. If not set, returns NotSetError.
+// LookupInt8 extracts int8 value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupInt8(key string) (int8, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupInt8(key string) (int8, error) {
 	return int8(v), nil
 }
 
-// GetInt8 extracts int8 value from env. If not set, returns default value.
+// GetInt8 extracts int8 value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt8(key string, def int8) int8 {
 	v, err := LookupInt8(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetInt8(key string, def int8) int8 {
 	panic(err)
 }
 
-// MustGetInt8 extracts int8 value from env. If not set, it panics.
+// MustGetInt8 extracts int8 value from env. If not set, empty, or invalid, it panics.
 func MustGetInt8(key string) int8 {
 	v, err := LookupInt8(key)
 	if err != nil {

@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupBool extracts bool value from env. If not set, returns NotSetError.
+// LookupBool extracts bool value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed as bool, returns InvalidValueError.
 func LookupBool(key string) (bool, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return false, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupBool(key string) (bool, error) {
 	return v, nil
 }
 
-// GetBool extracts bool value from env. If not set, returns default value.
+// GetBool extracts bool value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetBool(key string, def bool) bool {
 	v, err := LookupBool(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetBool(key string, def bool) bool {
 	panic(err)
 }
 
-// MustGetBool extracts bool value from env. If not set, it panics.
+// MustGetBool extracts bool value from env. If not set, empty, or invalid, it panics.
 func MustGetBool(key string) bool {
 	v, err := LookupBool(key)
 	if err != nil {

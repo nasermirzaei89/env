@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupInt16Slice extracts slice of int16 values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupInt16Slice(key string) ([]int16, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []int16{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupInt16Slice(key string) ([]int16, error) {
 	return res, nil
 }
 
-// GetInt16Slice extracts slice of int16 values with the format "1,2,3" from env. If not set, returns default value.
+// GetInt16Slice extracts slice of int16 values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt16Slice(key string, def []int16) []int16 {
 	v, err := LookupInt16Slice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetInt16Slice(key string, def []int16) []int16 {
 	panic(err)
 }
 
-// MustGetInt16Slice extracts slice of int16 values with the format "1,2,3" from env. If not set, it panics.
+// MustGetInt16Slice extracts slice of int16 values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetInt16Slice(key string) []int16 {
 	v, err := LookupInt16Slice(key)
 	if err != nil {

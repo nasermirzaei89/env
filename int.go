@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupInt extracts int value from env. If not set, returns NotSetError.
+// LookupInt extracts int value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupInt(key string) (int, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupInt(key string) (int, error) {
 	return v, nil
 }
 
-// GetInt extracts int value from env. If not set, returns default value.
+// GetInt extracts int value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt(key string, def int) int {
 	v, err := LookupInt(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetInt(key string, def int) int {
 	panic(err)
 }
 
-// MustGetInt extracts int value from env. If not set, it panics.
+// MustGetInt extracts int value from env. If not set, empty, or invalid, it panics.
 func MustGetInt(key string) int {
 	v, err := LookupInt(key)
 	if err != nil {

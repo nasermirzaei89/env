@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupInt32Slice extracts slice of int32 values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupInt32Slice(key string) ([]int32, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []int32{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupInt32Slice(key string) ([]int32, error) {
 	return res, nil
 }
 
-// GetInt32Slice extracts slice of int32 values with the format "1,2,3" from env. If not set, returns default value.
+// GetInt32Slice extracts slice of int32 values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt32Slice(key string, def []int32) []int32 {
 	v, err := LookupInt32Slice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetInt32Slice(key string, def []int32) []int32 {
 	panic(err)
 }
 
-// MustGetInt32Slice extracts slice of int32 values with the format "1,2,3" from env. If not set, it panics.
+// MustGetInt32Slice extracts slice of int32 values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetInt32Slice(key string) []int32 {
 	v, err := LookupInt32Slice(key)
 	if err != nil {

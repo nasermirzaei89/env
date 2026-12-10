@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupUintSlice extracts slice of uint values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupUintSlice(key string) ([]uint, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []uint{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupUintSlice(key string) ([]uint, error) {
 	return res, nil
 }
 
-// GetUintSlice extracts slice of uint values with the format "1,2,3" from env. If not set, returns default value.
+// GetUintSlice extracts slice of uint values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetUintSlice(key string, def []uint) []uint {
 	v, err := LookupUintSlice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetUintSlice(key string, def []uint) []uint {
 	panic(err)
 }
 
-// MustGetUintSlice extracts slice of uint values with the format "1,2,3" from env. If not set, it panics.
+// MustGetUintSlice extracts slice of uint values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetUintSlice(key string) []uint {
 	v, err := LookupUintSlice(key)
 	if err != nil {

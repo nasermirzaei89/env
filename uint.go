@@ -2,7 +2,7 @@ package env
 
 import "errors"
 
-// LookupUint extracts uint value from env. If not set, returns NotSetError.
+// LookupUint extracts uint value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupUint(key string) (uint, error) {
 	v, err := LookupUint64(key)
@@ -13,7 +13,8 @@ func LookupUint(key string) (uint, error) {
 	return uint(v), nil
 }
 
-// GetUint extracts uint value from env. If not set, returns default value.
+// GetUint extracts uint value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetUint(key string, def uint) uint {
 	v, err := LookupUint(key)
 	if err == nil {
@@ -28,7 +29,7 @@ func GetUint(key string, def uint) uint {
 	panic(err)
 }
 
-// MustGetUint extracts uint value from env. If not set, it panics.
+// MustGetUint extracts uint value from env. If not set, empty, or invalid, it panics.
 func MustGetUint(key string) uint {
 	v, err := LookupUint(key)
 	if err != nil {
