@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"time"
 )
 
-// LookupDuration extracts duration value from env. If not set, returns NotSetError.
+// LookupDuration extracts duration value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupDuration(key string) (time.Duration, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupDuration(key string) (time.Duration, error) {
 	return v, nil
 }
 
-// GetDuration extracts duration value from env. If not set, returns default value.
+// GetDuration extracts duration value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetDuration(key string, def time.Duration) time.Duration {
 	v, err := LookupDuration(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetDuration(key string, def time.Duration) time.Duration {
 	panic(err)
 }
 
-// MustGetDuration extracts duration value from env. If not set, it panics.
+// MustGetDuration extracts duration value from env. If not set, empty, or invalid, it panics.
 func MustGetDuration(key string) time.Duration {
 	v, err := LookupDuration(key)
 	if err != nil {

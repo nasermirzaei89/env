@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupFloat32Slice extracts slice of float32 values with the format "1.2,2.3,3.4" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupFloat32Slice(key string) ([]float32, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []float32{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -36,7 +31,8 @@ func LookupFloat32Slice(key string) ([]float32, error) {
 }
 
 // GetFloat32Slice extracts slice of float32 values with the format "1.2,2.3,3.4" from env.
-// If not set, returns default value.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetFloat32Slice(key string, def []float32) []float32 {
 	v, err := LookupFloat32Slice(key)
 	if err == nil {
@@ -51,7 +47,8 @@ func GetFloat32Slice(key string, def []float32) []float32 {
 	panic(err)
 }
 
-// MustGetFloat32Slice extracts slice of float32 values with the format "1.2,2.3,3.4" from env. If not set, it panics.
+// MustGetFloat32Slice extracts slice of float32 values with the format "1.2,2.3,3.4" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetFloat32Slice(key string) []float32 {
 	v, err := LookupFloat32Slice(key)
 	if err != nil {

@@ -34,16 +34,6 @@ func TestGetFloat32Slice(t *testing.T) {
 			env.GetFloat32Slice("V1", def)
 		})
 	})
-
-	t.Run("GetEmptyFloat32SliceWithDefault", func(t *testing.T) {
-		def := []float32{21.2, 22.3}
-		expected := make([]float32, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetFloat32Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetFloat32Slice(t *testing.T) {
@@ -68,15 +58,6 @@ func TestMustGetFloat32Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetFloat32Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyFloat32Slice", func(t *testing.T) {
-		expected := make([]float32, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetFloat32Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

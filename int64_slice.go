@@ -2,21 +2,16 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 	"strings"
 )
 
 // LookupInt64Slice extracts slice of int64 values with the format "1,2,3" from env.
-// If not set, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
+// If not set or empty, returns NotSetError. If the value cannot be parsed, returns InvalidValueError.
 func LookupInt64Slice(key string) ([]int64, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return nil, NotSetError{Key: key}
-	}
-
-	if s == "" {
-		return []int64{}, nil
 	}
 
 	ss := strings.Split(s, ",")
@@ -35,7 +30,9 @@ func LookupInt64Slice(key string) ([]int64, error) {
 	return res, nil
 }
 
-// GetInt64Slice extracts slice of int64 values with the format "1,2,3" from env. If not set, returns default value.
+// GetInt64Slice extracts slice of int64 values with the format "1,2,3" from env.
+// If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt64Slice(key string, def []int64) []int64 {
 	v, err := LookupInt64Slice(key)
 	if err == nil {
@@ -50,7 +47,8 @@ func GetInt64Slice(key string, def []int64) []int64 {
 	panic(err)
 }
 
-// MustGetInt64Slice extracts slice of int64 values with the format "1,2,3" from env. If not set, it panics.
+// MustGetInt64Slice extracts slice of int64 values with the format "1,2,3" from env.
+// If not set, empty, or invalid, it panics.
 func MustGetInt64Slice(key string) []int64 {
 	v, err := LookupInt64Slice(key)
 	if err != nil {

@@ -31,15 +31,6 @@ func TestGetUint64Slice(t *testing.T) {
 			env.GetUint64Slice("V1", def)
 		})
 	})
-
-	t.Run("GetEmptyUInt64SliceWithDefault", func(t *testing.T) {
-		expected := make([]uint64, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetUint64Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetUint64Slice(t *testing.T) {
@@ -64,15 +55,6 @@ func TestMustGetUint64Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetUint64Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyUInt64Slice", func(t *testing.T) {
-		expected := make([]uint64, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetUint64Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

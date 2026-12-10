@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupInt32 extracts int32 value from env. If not set, returns NotSetError.
+// LookupInt32 extracts int32 value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupInt32(key string) (int32, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupInt32(key string) (int32, error) {
 	return int32(v), nil
 }
 
-// GetInt32 extracts int32 value from env. If not set, returns default value.
+// GetInt32 extracts int32 value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetInt32(key string, def int32) int32 {
 	v, err := LookupInt32(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetInt32(key string, def int32) int32 {
 	panic(err)
 }
 
-// MustGetInt32 extracts int32 value from env. If not set, it panics.
+// MustGetInt32 extracts int32 value from env. If not set, empty, or invalid, it panics.
 func MustGetInt32(key string) int32 {
 	v, err := LookupInt32(key)
 	if err != nil {

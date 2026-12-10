@@ -31,15 +31,6 @@ func TestGetUint8Slice(t *testing.T) {
 			env.GetUint8Slice("V1", def)
 		})
 	})
-
-	t.Run("GetInvalidUInt8SliceWithDefault2", func(t *testing.T) {
-		expected := make([]uint8, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetUint8Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetUint8Slice(t *testing.T) {
@@ -64,15 +55,6 @@ func TestMustGetUint8Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetUint8Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyUInt8Slice", func(t *testing.T) {
-		expected := make([]uint8, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetUint8Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

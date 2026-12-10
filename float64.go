@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupFloat64 extracts float64 value from env. If not set, returns NotSetError.
+// LookupFloat64 extracts float64 value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupFloat64(key string) (float64, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupFloat64(key string) (float64, error) {
 	return v, nil
 }
 
-// GetFloat64 extracts float64 value from env. If not set, returns default value.
+// GetFloat64 extracts float64 value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetFloat64(key string, def float64) float64 {
 	v, err := LookupFloat64(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetFloat64(key string, def float64) float64 {
 	panic(err)
 }
 
-// MustGetFloat64 extracts float64 value from env. If not set, it panics.
+// MustGetFloat64 extracts float64 value from env. If not set, empty, or invalid, it panics.
 func MustGetFloat64(key string) float64 {
 	v, err := LookupFloat64(key)
 	if err != nil {

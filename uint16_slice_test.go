@@ -31,15 +31,6 @@ func TestGetUint16Slice(t *testing.T) {
 			env.GetUint16Slice("V1", def)
 		})
 	})
-
-	t.Run("GetEmptyUInt16SliceWithDefault", func(t *testing.T) {
-		expected := make([]uint16, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetUint16Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetUint16Slice(t *testing.T) {
@@ -64,15 +55,6 @@ func TestMustGetUint16Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetUint16Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyUInt16Slice", func(t *testing.T) {
-		expected := make([]uint16, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetUint16Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

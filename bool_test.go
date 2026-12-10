@@ -34,14 +34,6 @@ func TestGetBool(t *testing.T) {
 		assertTrue(t, res)
 	})
 
-	t.Run("GetEmptyAsBoolWithDefault", func(t *testing.T) {
-		t.Setenv("V1", "")
-
-		assertPanics(t, func() {
-			env.GetBool("V1", false)
-		})
-	})
-
 	t.Run("GetOneAsBoolWithDefault", func(t *testing.T) {
 		t.Setenv("V1", "1")
 

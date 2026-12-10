@@ -31,15 +31,6 @@ func TestGetUint32Slice(t *testing.T) {
 			env.GetUint32Slice("V1", def)
 		})
 	})
-
-	t.Run("GetEmptyUInt32SliceWithDefault", func(t *testing.T) {
-		expected := make([]uint32, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.GetUint32Slice("V1", def)
-		assertEqualSlices(t, expected, res)
-	})
 }
 
 func TestMustGetUint32Slice(t *testing.T) {
@@ -64,15 +55,6 @@ func TestMustGetUint32Slice(t *testing.T) {
 		assertPanics(t, func() {
 			env.MustGetUint32Slice("V1")
 		})
-	})
-
-	t.Run("MustGetEmptyUInt32Slice", func(t *testing.T) {
-		expected := make([]uint32, 0)
-
-		t.Setenv("V1", "")
-
-		res := env.MustGetUint32Slice("V1")
-		assertEqualSlices(t, expected, res)
 	})
 }
 

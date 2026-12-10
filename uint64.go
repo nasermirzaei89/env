@@ -2,14 +2,13 @@ package env
 
 import (
 	"errors"
-	"os"
 	"strconv"
 )
 
-// LookupUint64 extracts uint64 value from env. If not set, returns NotSetError.
+// LookupUint64 extracts uint64 value from env. If not set or empty, returns NotSetError.
 // If the value cannot be parsed, returns InvalidValueError.
 func LookupUint64(key string) (uint64, error) {
-	s, ok := os.LookupEnv(key)
+	s, ok := lookupEnv(key)
 	if !ok {
 		return 0, NotSetError{Key: key}
 	}
@@ -22,7 +21,8 @@ func LookupUint64(key string) (uint64, error) {
 	return v, nil
 }
 
-// GetUint64 extracts uint64 value from env. If not set, returns default value.
+// GetUint64 extracts uint64 value from env. If not set or empty, returns default value.
+// If the value is invalid, it panics.
 func GetUint64(key string, def uint64) uint64 {
 	v, err := LookupUint64(key)
 	if err == nil {
@@ -37,7 +37,7 @@ func GetUint64(key string, def uint64) uint64 {
 	panic(err)
 }
 
-// MustGetUint64 extracts uint64 value from env. If not set, it panics.
+// MustGetUint64 extracts uint64 value from env. If not set, empty, or invalid, it panics.
 func MustGetUint64(key string) uint64 {
 	v, err := LookupUint64(key)
 	if err != nil {

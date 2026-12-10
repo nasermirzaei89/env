@@ -2,7 +2,7 @@ package env
 
 import "fmt"
 
-// NotSetError is returned by LookupXXX when the environment variable is not set.
+// NotSetError is returned by LookupXXX when the environment variable is not set or is empty.
 type NotSetError struct {
 	Key string
 }
